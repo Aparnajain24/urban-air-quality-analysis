@@ -1,0 +1,86 @@
+[
+  {
+    "location_id": 6927,
+    "station_name": "Colaba",
+    "agency": "MPCB",
+    "zone": "South Mumbai",
+    "station_type": "Coastal Urban"
+  },
+  {
+    "location_id": 6945,
+    "station_name": "Kurla",
+    "agency": "MPCB",
+    "zone": "Central Suburbs",
+    "station_type": "Traffic & Commercial"
+  },
+  {
+    "location_id": 6948,
+    "station_name": "CSIA T2 Airport",
+    "agency": "MPCB",
+    "zone": "Western Suburbs",
+    "station_type": "Aviation & Transit"
+  },
+  {
+    "location_id": 6956,
+    "station_name": "Powai",
+    "agency": "MPCB",
+    "zone": "Eastern Suburbs",
+    "station_type": "Residential & Commercial"
+  },
+  {
+    "location_id": 6959,
+    "station_name": "Siddharth Nagar-Worli",
+    "agency": "IITM",
+    "zone": "South-Central Mumbai",
+    "station_type": "Coastal Urban"
+  },
+  {
+    "location_id": 6965,
+    "station_name": "Borivali East",
+    "agency": "MPCB",
+    "zone": "North-Western Suburbs",
+    "station_type": "Suburban Residential"
+  },
+  {
+    "location_id": 6967,
+    "station_name": "Sion",
+    "agency": "MPCB",
+    "zone": "Central Mumbai",
+    "station_type": "Major Highway Junction"
+  },
+  {
+    "location_id": 11600,
+    "station_name": "Mazgaon",
+    "agency": "IITM",
+    "zone": "South-East Mumbai",
+    "station_type": "Port & Dockyard"
+  },
+  {
+    "location_id": 3409482,
+    "station_name": "Bandra Kurla Complex (BKC)",
+    "agency": "MPCB",
+    "zone": "Central Business District",
+    "station_type": "Commercial Hub"
+  },
+  {
+    "location_id": 3409483,
+    "station_name": "Chembur",
+    "agency": "MPCB",
+    "zone": "Eastern Suburbs",
+    "station_type": "Industrial & Refinery Corridor"
+  },
+  {
+    "location_id": 3409510,
+    "station_name": "Byculla",
+    "agency": "BMC",
+    "zone": "Island City",
+    "station_type": "Dense Mixed Urban"
+  },
+  {
+    "location_id": 3409514,
+    "station_name": "Ghatkopar",
+    "agency": "BMC",
+    "zone": "Eastern Suburbs",
+    "station_type": "Dense Residential"
+  }
+]

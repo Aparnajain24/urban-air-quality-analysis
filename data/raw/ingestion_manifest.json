@@ -1,0 +1,99 @@
+{
+  "project": "Urban Air Quality and Pollution Trend Analysis (Mumbai, India)",
+  "source": "OpenAQ Public AWS S3 Data Archive (openaq-data-archive)",
+  "source_bucket_url": "https://openaq-data-archive.s3.amazonaws.com",
+  "upstream_providers": [
+    "Central Pollution Control Board (CPCB) CAAQMS",
+    "Maharashtra Pollution Control Board (MPCB)",
+    "Indian Institute of Tropical Meteorology (IITM)",
+    "Brihanmumbai Municipal Corporation (BMC)"
+  ],
+  "api_v3_status_note": "OpenAQ REST API v3 requires X-API-Key authentication (HTTP 401 without key). Data was ingested directly from OpenAQ's official public AWS S3 archive without fabrication.",
+  "ingested_at_utc": "2026-12-15T19:22:09.167416+00:00",
+  "target_years": [
+    2025,
+    2026
+  ],
+  "station_count": 12,
+  "total_daily_files_discovered": 7026,
+  "total_daily_files_failed": 0,
+  "total_raw_rows": 5115553,
+  "raw_file": "data\\raw\\mumbai_openaq_raw.csv.gz",
+  "raw_file_size_mb": 26.92,
+  "elapsed_seconds": 300.61,
+  "station_file_counts": {
+    "6927": {
+      "station_name": "Colaba",
+      "agency": "MPCB",
+      "2025": 293,
+      "2026": 195
+    },
+    "6945": {
+      "station_name": "Kurla",
+      "agency": "MPCB",
+      "2025": 298,
+      "2026": 313
+    },
+    "6948": {
+      "station_name": "CSIA T2 Airport",
+      "agency": "MPCB",
+      "2025": 290,
+      "2026": 245
+    },
+    "6956": {
+      "station_name": "Powai",
+      "agency": "MPCB",
+      "2025": 277,
+      "2026": 287
+    },
+    "6959": {
+      "station_name": "Siddharth Nagar-Worli",
+      "agency": "IITM",
+      "2025": 306,
+      "2026": 315
+    },
+    "6965": {
+      "station_name": "Borivali East",
+      "agency": "MPCB",
+      "2025": 270,
+      "2026": 249
+    },
+    "6967": {
+      "station_name": "Sion",
+      "agency": "MPCB",
+      "2025": 253,
+      "2026": 303
+    },
+    "11600": {
+      "station_name": "Mazgaon",
+      "agency": "IITM",
+      "2025": 297,
+      "2026": 329
+    },
+    "3409482": {
+      "station_name": "Bandra Kurla Complex (BKC)",
+      "agency": "MPCB",
+      "2025": 310,
+      "2026": 317
+    },
+    "3409483": {
+      "station_name": "Chembur",
+      "agency": "MPCB",
+      "2025": 311,
+      "2026": 313
+    },
+    "3409510": {
+      "station_name": "Byculla",
+      "agency": "BMC",
+      "2025": 303,
+      "2026": 330
+    },
+    "3409514": {
+      "station_name": "Ghatkopar",
+      "agency": "BMC",
+      "2025": 302,
+      "2026": 320
+    }
+  },
+  "failed_keys_sample": []
+}

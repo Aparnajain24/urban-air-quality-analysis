@@ -1,0 +1,13 @@
+parameter_code,parameter_name,category,unit,cpcb_naaqs_24h,who_2021_24h,description
+pm25,Fine Particulate Matter (PM2.5),Particulate Matter,µg/m³,60.0,15.0,Particles with aerodynamic diameter <= 2.5 µm; penetrates deep into lungs and bloodstream.
+pm10,Coarse Particulate Matter (PM10),Particulate Matter,µg/m³,100.0,45.0,"Inhalable particles with diameter <= 10 µm; driven by road/construction dust, sea salt, and combustion."
+no2,Nitrogen Dioxide (NO2),Gaseous Pollutant,µg/m³,80.0,25.0,Traffic- and combustion-linked oxidant gas; precursor to ground-level ozone and secondary PM2.5.
+so2,Sulfur Dioxide (SO2),Gaseous Pollutant,µg/m³,80.0,40.0,"Produced by industrial fuel combustion, shipping/port bunker fuel, and refinery operations."
+co,Carbon Monoxide (CO),Gaseous Pollutant,mg/m³,2.0,4.0,Incomplete combustion tracer from vehicular exhaust; CPCB 8-hr standard = 2.0 mg/m³.
+o3,Ground-Level Ozone (O3),Gaseous Pollutant,µg/m³,100.0,100.0,Secondary photochemical pollutant formed via sunlight-driven NOx + VOC reactions; CPCB 8-hr standard = 100 µg/m³.
+no,Nitric Oxide (NO),Gaseous Pollutant,µg/m³,,,Primary tailpipe combustion emission that rapidly oxidizes into NO2.
+nox,Nitrogen Oxides (NOx),Gaseous Pollutant,ppb,,,Combined NO + NO2 concentration reported in ppb.
+temperature,Ambient Temperature,Meteorological,°C,,,Ambient air temperature recorded at the monitoring station.
+relativehumidity,Relative Humidity,Meteorological,%,,,Ambient relative humidity percentage.
+wind_speed,Wind Speed,Meteorological,m/s,,,Horizontal wind speed governing pollutant dispersion.
+wind_direction,Wind Direction,Meteorological,deg,,,Meteorological wind azimuth (0–360°).

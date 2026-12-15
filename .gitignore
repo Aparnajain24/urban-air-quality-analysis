@@ -1,0 +1,26 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary / cache artifacts
+*.log
+*.tmp
+.pytest_cache/
+
+# Large reproducible SQLite binary (>100 MB GitHub limit; rebuild with: python src/data_processing.py)
+data/processed/mumbai_air_quality.db
+data/processed/*.db-shm
+data/processed/*.db-wal

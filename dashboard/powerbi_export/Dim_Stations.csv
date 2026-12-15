@@ -1,0 +1,13 @@
+location_id,station_name,raw_location_label,city,state,country,agency,zone,station_type,latitude,longitude
+6927,Colaba,"Colaba, Mumbai - MPCB-3379614",Mumbai,Maharashtra,India,MPCB,South Mumbai,Coastal Urban,18.91,72.82
+6945,Kurla,"Kurla, Mumbai - MPCB-3379603",Mumbai,Maharashtra,India,MPCB,Central Suburbs,Traffic & Commercial,19.0863,72.8888
+6948,CSIA T2 Airport,"Chhatrapati Shivaji Intl. Airport (T2), Mumbai - MPCB-3379606",Mumbai,Maharashtra,India,MPCB,Western Suburbs,Aviation & Transit,19.10078,72.87462
+6956,Powai,"Powai, Mumbai - MPCB-3379610",Mumbai,Maharashtra,India,MPCB,Eastern Suburbs,Residential & Commercial,19.1375,72.915056
+6959,Siddharth Nagar-Worli,"Siddharth Nagar-Worli, Mumbai - IITM-3379674",Mumbai,Maharashtra,India,IITM,South-Central Mumbai,Coastal Urban,19.000083,72.813993
+6965,Borivali East,"Borivali East, Mumbai - MPCB-3397958",Mumbai,Maharashtra,India,MPCB,North-Western Suburbs,Suburban Residential,19.227474,72.864394
+6967,Sion,"Sion, Mumbai - MPCB-3385877",Mumbai,Maharashtra,India,MPCB,Central Mumbai,Major Highway Junction,19.047,72.8746
+11600,Mazgaon,"Mazgaon, Mumbai - IITM-3379666",Mumbai,Maharashtra,India,IITM,South-East Mumbai,Port & Dockyard,18.96702,72.84214
+3409482,Bandra Kurla Complex (BKC),"Bandra Kurla Complex, Mumbai - MPCB-3379898",Mumbai,Maharashtra,India,MPCB,Central Business District,Commercial Hub,19.065931,72.862131
+3409483,Chembur,"Chembur, Mumbai - MPCB-3379899",Mumbai,Maharashtra,India,MPCB,Eastern Suburbs,Industrial & Refinery Corridor,19.0364585,72.8954371
+3409510,Byculla,"Byculla, Mumbai - BMC-3379920",Mumbai,Maharashtra,India,BMC,Island City,Dense Mixed Urban,18.9767,72.838
+3409514,Ghatkopar,"Ghatkopar, Mumbai - BMC-3379924",Mumbai,Maharashtra,India,BMC,Eastern Suburbs,Dense Residential,19.083694,72.920967

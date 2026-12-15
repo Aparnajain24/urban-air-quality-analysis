@@ -1,0 +1,165 @@
+// ============================================================================
+// DAX Measure Library — Urban Air Quality and Pollution Trend Analysis (Mumbai)
+// ============================================================================
+// Model Tables:
+//   - Fact_Daily_Pollutants       (1 row per station per date; core pollutants + met)
+//   - Fact_Daily_Long             (unpivoted station x date x parameter_code)
+//   - Agg_Diurnal_Profile         (station x year x season x hour_ist x parameter_code)
+//   - Dim_Stations                (PK: location_id)
+//   - Dim_Date                    (PK: date_key)
+//   - Dim_Parameters              (PK: parameter_code)
+//
+// IMPORTANT: All measures report physical pollutant concentrations with explicit
+// units (µg/m³ or mg/m³). Values are NEVER mislabeled as AQI.
+// ============================================================================
+
+// --- 1. COVERAGE & VOLUME KPIs ---
+
+Total Hourly Observations =
+SUM ( Fact_Daily_Pollutants[hourly_obs_count] )
+
+Total Daily Station Records =
+COUNTROWS ( Fact_Daily_Pollutants )
+
+Active Monitoring Stations =
+DISTINCTCOUNT ( Fact_Daily_Pollutants[location_id] )
+
+Active Calendar Days =
+DISTINCTCOUNT ( Fact_Daily_Pollutants[date_key] )
+
+Data Coverage Period =
+VAR MinDt = MIN ( Fact_Daily_Pollutants[date_key] )
+VAR MaxDt = MAX ( Fact_Daily_Pollutants[date_key] )
+RETURN
+    FORMAT ( MinDt, "dd MMM yyyy" ) & " – " & FORMAT ( MaxDt, "dd MMM yyyy" )
+
+Station Uptime % =
+VAR ExpectedStationDays =
+    DISTINCTCOUNT ( Dim_Date[date_key] ) * DISTINCTCOUNT ( Dim_Stations[location_id] )
+VAR ObservedStationDays =
+    COUNTROWS ( Fact_Daily_Pollutants )
+RETURN
+    DIVIDE ( ObservedStationDays, ExpectedStationDays )
+
+
+// --- 2. AVERAGE POLLUTANT CONCENTRATIONS (EXPLICIT UNITS) ---
+
+Avg PM2.5 (µg/m³) =
+AVERAGE ( Fact_Daily_Pollutants[pm25_ugm3] )
+
+Avg PM10 (µg/m³) =
+AVERAGE ( Fact_Daily_Pollutants[pm10_ugm3] )
+
+Avg NO2 (µg/m³) =
+AVERAGE ( Fact_Daily_Pollutants[no2_ugm3] )
+
+Avg SO2 (µg/m³) =
+AVERAGE ( Fact_Daily_Pollutants[so2_ugm3] )
+
+Avg CO (mg/m³) =
+AVERAGE ( Fact_Daily_Pollutants[co_mgm3] )
+
+Avg O3 (µg/m³) =
+AVERAGE ( Fact_Daily_Pollutants[o3_ugm3] )
+
+Avg PM2.5 / PM10 Ratio =
+AVERAGE ( Fact_Daily_Pollutants[pm25_pm10_ratio] )
+
+
+// --- 3. PEAK / EXTREME RECORDED CONCENTRATIONS ---
+
+Peak Daily PM2.5 (µg/m³) =
+MAX ( Fact_Daily_Pollutants[pm25_ugm3] )
+
+Peak Daily PM10 (µg/m³) =
+MAX ( Fact_Daily_Pollutants[pm10_ugm3] )
+
+Peak Daily NO2 (µg/m³) =
+MAX ( Fact_Daily_Pollutants[no2_ugm3] )
+
+Peak Daily CO (mg/m³) =
+MAX ( Fact_Daily_Pollutants[co_mgm3] )
+
+
+// --- 4. CPCB INDIA NAAQS 24-HOUR BENCHMARK EXCEEDANCES ---
+// Benchmarks: PM2.5 > 60 µg/m³, PM10 > 100 µg/m³, NO2 > 80 µg/m³, SO2 > 80 µg/m³
+
+PM2.5 Days Above CPCB 60 µg/m³ =
+CALCULATE (
+    COUNTROWS ( Fact_Daily_Pollutants ),
+    Fact_Daily_Pollutants[pm25_ugm3] > 60
+)
+
+PM2.5 Exceedance Rate % =
+VAR ValidDays = COUNT ( Fact_Daily_Pollutants[pm25_ugm3] )
+VAR ExceedDays = [PM2.5 Days Above CPCB 60 µg/m³]
+RETURN
+    DIVIDE ( ExceedDays, ValidDays )
+
+PM10 Exceedance Rate % =
+VAR ValidDays = COUNT ( Fact_Daily_Pollutants[pm10_ugm3] )
+VAR ExceedDays =
+    CALCULATE (
+        COUNTROWS ( Fact_Daily_Pollutants ),
+        Fact_Daily_Pollutants[pm10_ugm3] > 100
+    )
+RETURN
+    DIVIDE ( ExceedDays, ValidDays )
+
+PM2.5 Multiple of WHO 2021 Guideline =
+DIVIDE ( [Avg PM2.5 (µg/m³)], 15 )
+
+
+// --- 5. TREND & TIME INTELLIGENCE MEASURES ---
+
+PM2.5 14-Day Rolling Avg (µg/m³) =
+VAR CurrentDate = MAX ( Dim_Date[date_key] )
+RETURN
+    CALCULATE (
+        [Avg PM2.5 (µg/m³)],
+        DATESINPERIOD ( Dim_Date[date_key], CurrentDate, -14, DAY )
+    )
+
+PM2.5 Matched YoY % (2026 vs 2025 Feb–Dec) =
+VAR Avg2025 =
+    CALCULATE (
+        [Avg PM2.5 (µg/m³)],
+        Dim_Date[year] = 2025,
+        Dim_Date[month] >= 2 && Dim_Date[month] <= 12
+    )
+VAR Avg2026 =
+    CALCULATE (
+        [Avg PM2.5 (µg/m³)],
+        Dim_Date[year] = 2026,
+        Dim_Date[month] >= 2 && Dim_Date[month] <= 12
+    )
+RETURN
+    DIVIDE ( Avg2026 - Avg2025, Avg2025 )
+
+
+// --- 6. HOTSPOT RANKING & DYNAMIC SLICER MEASURES ---
+
+Station PM2.5 Hotspot Rank =
+IF (
+    HASONEVALUE ( Dim_Stations[station_name] ),
+    RANKX (
+        ALLSELECTED ( Dim_Stations[station_name] ),
+        [Avg PM2.5 (µg/m³)],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+Selected Pollutant Avg =
+AVERAGE ( Fact_Daily_Long[daily_avg_value] )
+
+Selected Pollutant Median =
+MEDIAN ( Fact_Daily_Long[daily_avg_value] )
+
+Selected Pollutant Unit =
+IF (
+    HASONEVALUE ( Dim_Parameters[unit] ),
+    VALUES ( Dim_Parameters[unit] ),
+    "Mixed Units"
+)
