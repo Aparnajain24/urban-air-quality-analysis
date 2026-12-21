@@ -5,7 +5,7 @@
 > - `powerbi_export/*.csv` (6 clean star-schema CSV tables)
 > - `dax_measures.dax` (all 26 validated DAX measures with explicit pollutant units)
 > - `powerbi_theme.json` (executive visual theme)
-> - `interactive_dashboard.html` (a live, 4-page interactive dashboard powered by the exact same processed dataset)
+> - `interactive_dashboard.html` (live 4-page interactive dashboard hosted on GitHub Pages at [https://aparnajain24.github.io/urban-air-quality-analysis/](https://aparnajain24.github.io/urban-air-quality-analysis/))
 
 ---
 

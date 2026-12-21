@@ -1,9 +1,15 @@
 # Urban Air Quality and Pollution Trend Analysis — Mumbai, India
 
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages-16A34A?logo=githubpages&logoColor=white)](https://aparnajain24.github.io/urban-air-quality-analysis/)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![SQLite](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Power BI Ready](https://img.shields.io/badge/Power%20BI-Star%20Schema%20%2B%20DAX-F2C811?logo=powerbi&logoColor=black)](dashboard/POWERBI_BUILD_GUIDE.md)
 [![Data Source: OpenAQ](https://img.shields.io/badge/Data-OpenAQ%20%2F%20CPCB%20Real%20Monitors-0F4C81)](https://openaq.org/)
+
+### Live Interactive Dashboard
+**Explore it live (no setup required):** **[https://aparnajain24.github.io/urban-air-quality-analysis/](https://aparnajain24.github.io/urban-air-quality-analysis/)**
+
+Interactive 4-page dashboard deployed via **GitHub Pages** with live Year, Season, Urban Zone, Agency, Station, and Pollutant filters, geospatial hotspot map, diurnal profiles, and correlation matrix.
 
 An end-to-end, portfolio-grade **Data Analytics, SQL, and Business Intelligence** project analyzing **5.12 million real-world ambient air quality observations** across **12 government reference-grade monitoring stations in Mumbai, India** (February 2025 – December 2026).
 
@@ -101,6 +107,8 @@ urban-air-quality-analysis/
 │   ├── executive_insights_report.md           # Executive insights & municipal policy recommendations
 │   ├── eda_metrics.json                       # Verified distribution & correlation metrics
 │   └── figures/                               # 8 publication-quality EDA visualizations
+├── index.html                                 # GitHub Pages live entry point (mirrors interactive_dashboard.html)
+├── .nojekyll                                  # Disables Jekyll processing for direct static deployment
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -224,7 +232,8 @@ Full synthesis and policy recommendations are detailed in [`reports/executive_in
 > - **Power BI Desktop Import Model:** [`dashboard/powerbi_export/Mumbai_Air_Quality_PowerBI_Model.xlsx`](dashboard/powerbi_export/Mumbai_Air_Quality_PowerBI_Model.xlsx) + 6 star-schema CSVs
 > - **DAX Measures & Visual Theme:** [`dashboard/dax_measures.dax`](dashboard/dax_measures.dax) (26 measures) & [`dashboard/powerbi_theme.json`](dashboard/powerbi_theme.json)
 > - **Step-by-Step Build Blueprint:** [`dashboard/POWERBI_BUILD_GUIDE.md`](dashboard/POWERBI_BUILD_GUIDE.md)
-> - **Live Interactive Dashboard:** Open [`dashboard/interactive_dashboard.html`](dashboard/interactive_dashboard.html) in any modern browser for interactive Year, Season, Zone, Agency, Station, and Pollutant filtering across all 4 pages.
+> - **Live Deployed Dashboard (GitHub Pages):** **[https://aparnajain24.github.io/urban-air-quality-analysis/](https://aparnajain24.github.io/urban-air-quality-analysis/)**
+> - **Local Interactive Copy:** Open [`dashboard/interactive_dashboard.html`](dashboard/interactive_dashboard.html) in any modern browser for interactive Year, Season, Zone, Agency, Station, and Pollutant filtering across all 4 pages.
 
 ### Dashboard Page Previews (Rendered Directly from Processed Data)
 

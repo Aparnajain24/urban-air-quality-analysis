@@ -140,6 +140,23 @@ def build_interactive_html(daily: pd.DataFrame, stations: pd.DataFrame, diurnal:
   }}
   header h1 {{ font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }}
   header p {{ font-size: 12.5px; color: #CBD5E1; margin-top: 2px; }}
+  .header-right {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }}
+  .gh-link {{
+    background: #FFFFFF;
+    color: var(--navy-dark);
+    text-decoration: none;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: opacity 0.15s ease;
+  }}
+  .gh-link:hover {{ opacity: 0.9; }}
   .badge {{
     background: rgba(255,255,255,0.14);
     border: 1px solid rgba(255,255,255,0.28);
@@ -229,7 +246,7 @@ def build_interactive_html(daily: pd.DataFrame, stations: pd.DataFrame, diurnal:
   .kpi-sub {{ font-size: 11.5px; color: var(--muted); }}
   .chart-grid-2 {{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(540px, 100%), 1fr));
     gap: 16px;
     margin-bottom: 16px;
   }}
@@ -298,7 +315,10 @@ def build_interactive_html(daily: pd.DataFrame, stations: pd.DataFrame, diurnal:
     <h1>Urban Air Quality &amp; Pollution Trend Analysis — Mumbai, India</h1>
     <p>Real Reference-Grade Monitoring Data (OpenAQ S3 Archive: MPCB · IITM · BMC) | Physical Pollutant Concentrations (Not AQI)</p>
   </div>
-  <div class="badge" id="coverageBadge">Loading coverage...</div>
+  <div class="header-right">
+    <div class="badge" id="coverageBadge">Loading coverage...</div>
+    <a class="gh-link" href="https://github.com/Aparnajain24/urban-air-quality-analysis" target="_blank" rel="noopener noreferrer">GitHub Repo &amp; Docs &#8599;</a>
+  </div>
 </header>
 
 <div class="toolbar">
@@ -872,7 +892,10 @@ renderAll();
 """
     out_path = DASHBOARD_DIR / "interactive_dashboard.html"
     out_path.write_text(html, encoding="utf-8")
+    root_index_path = PROJECT_ROOT / "index.html"
+    root_index_path.write_text(html, encoding="utf-8")
     print(f"[Dashboard] Built interactive 4-page HTML dashboard: {out_path} ({out_path.stat().st_size / 1024:.0f} KB)")
+    print(f"[Dashboard] Synced GitHub Pages entry point: {root_index_path}")
     return out_path
 
 
